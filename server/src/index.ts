@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { runMigrations } from './migrate.js';
@@ -18,6 +20,14 @@ app.use('/api', dataRoutes);
 app.use('/api', bankingOpsRoutes);
 app.use('/api', adminUsersRoutes);
 app.use('/api', mailRoutes);
+
+const __dirname2 = path.dirname(fileURLToPath(import.meta.url));
+const clientDir = path.resolve(__dirname2, '../client');
+app.use(express.static(clientDir));
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path === '/healthz') return next();
+  res.sendFile(path.join(clientDir, 'index.html'));
+});
 
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error('Unhandled error', err);
