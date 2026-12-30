@@ -4,6 +4,12 @@ import svgr from "vite-plugin-svgr";
 import path from "path";
 
 export default defineConfig({
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8080',
+      '/healthz': 'http://localhost:8080',
+    },
+  },
   preview: {
     host: true,
     allowedHosts: true,

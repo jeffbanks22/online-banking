@@ -1,15 +1,20 @@
 # Wexfordfin — Repo Knowledge
 
 ## Project
-- Vite + React + TypeScript banking front-end (Supabase backend), package manager: pnpm.
+- Vite + React + TypeScript banking front-end, Express + Postgres backend (`server/`), package manager: pnpm.
 - Brand: **Wexfordfin** (formerly Novacrest — rebrand completed in commit 9af29cc).
 - Build: `pnpm install --frozen-lockfile=false` then `pnpm exec vite build` (the `pnpm build`/`pnpm dev` scripts are intentionally disabled; use `pnpm lint` to check).
 - `pnpm install` may trigger a Corepack prompt — export `COREPACK_ENABLE_DOWNLOAD_PROMPT=0` and pipe `yes`.
 
 ## Deployment (important)
-- Live site: https://wexfordfin.pages.dev (Cloudflare Pages).
-- As of 2026-08-21 the Pages project is **NOT wired to this GitHub repo** — pushes to `main` do not trigger a deploy (no commit statuses/check-runs/webhooks from Cloudflare). Deploys are done by **direct upload**: `CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler pages deploy dist --project-name=wexfordfin --branch=main` (credentials are user-provided per session; do not store them in the repo).
-- `railway.json` also exists (NIXPACKS + `npx serve -s dist`), so Railway may be an alternative host.
+- Live site: https://wexfordfin.com — a Render web service that runs the Express API and serves the prebuilt SPA from `server/client`.
+- The Cloudflare Pages project (`wexfordfin.pages.dev`) also exists; its deployment wiring is unverified. The live domain resolves to the Render service.
+- `server/` is the API. `npm run build` compiles TypeScript to `server/dist`; `npm start` runs `node dist/index.js`.
+- After any frontend change, rebuild and sync the bundle the Express server serves:
+  `COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack pnpm exec vite build && rm -rf server/client/assets && cp -r dist/assets server/client/ && cp dist/index.html server/client/index.html`
+- `VITE_API_BASE_URL` is intentionally empty so the SPA calls the API on its own origin. Vite dev proxies `/api` to `localhost:8080`.
+- If `DATABASE_URL` is missing or unreachable, the API falls back to an embedded PGlite database (default `server/.data/pglite`, override with `PGLITE_DATA_DIR`). The fallback is ephemeral on Render, so register an account again after a redeploy; `POST /api/auth/bootstrap-admin` creates the first admin on an empty database.
+- Incident 2026-12-30: `https://wexfordfin.com/api/auth/login` returned 502/503 while `/healthz` was 200. The Express process was dying on async Postgres errors (Express 4 does not forward rejected promises). Fixed with `express-async-errors` plus the PGlite fallback; `/healthz` now pings the database and returns 503 when it is unreachable.
 
 ## Branding locations
 - Front-page slider: `src/components/sections/BankingSlider.tsx` + `public/images/hero/branded/slide-0*.jpg` (local, clean, with WEXFORDFIN watermark overlay).

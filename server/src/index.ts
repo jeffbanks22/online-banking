@@ -1,7 +1,9 @@
+import 'express-async-errors';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
+import { pool } from './db.js';
 import { runMigrations } from './migrate.js';
 import authRoutes from './routes/auth.js';
 import dataRoutes from './routes/data.js';
@@ -9,11 +11,23 @@ import bankingOpsRoutes from './routes/banking-ops.js';
 import adminUsersRoutes from './routes/admin-users.js';
 import mailRoutes from './routes/mail.js';
 
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled promise rejection', reason);
+});
+
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/healthz', (_req, res) => res.json({ ok: true }));
+app.get('/healthz', async (_req, res) => {
+  try {
+    await pool.query('select 1');
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('Health check failed', err);
+    res.status(503).json({ ok: false });
+  }
+});
 
 app.use('/api', authRoutes);
 app.use('/api', dataRoutes);

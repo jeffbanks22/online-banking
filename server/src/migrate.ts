@@ -7,6 +7,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export async function runMigrations() {
   const sql = readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
-  await pool.query(sql);
+  await pool.exec(sql);
   console.log('Migrations applied');
 }

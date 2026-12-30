@@ -45,7 +45,8 @@ export function Hero() {
           >
             <img
               src={bgSlides[current].img}
-              alt={bgSlides[current].label}
+              alt=""
+              aria-hidden="true"
               className="w-full h-full object-cover"
             />
             {/* Large WEXFORDFIN watermark — bottom-left on every slide */}
@@ -90,14 +91,14 @@ export function Hero() {
       <button
         onClick={() => { prev(); setPaused(true); }}
         aria-label="Previous slide"
-        className="hero-arrow-btn absolute left-2 sm:left-4 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full transition-all duration-200"
+        className="hero-arrow-btn absolute left-2 sm:left-4 top-1/2 z-20 -translate-y-1/2 hidden sm:flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full transition-all duration-200"
       >
         <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
       <button
         onClick={() => { next(); setPaused(true); }}
         aria-label="Next slide"
-        className="hero-arrow-btn absolute right-2 sm:right-4 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full transition-all duration-200"
+        className="hero-arrow-btn absolute right-2 sm:right-4 top-1/2 z-20 -translate-y-1/2 hidden sm:flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full transition-all duration-200"
       >
         <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>

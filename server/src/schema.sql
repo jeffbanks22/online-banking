@@ -2,7 +2,7 @@
 -- Authorization is enforced in application code (Express middleware), not
 -- Postgres RLS, since there is no auth.uid()/auth.users here.
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- gen_random_uuid() is built into PostgreSQL 13+, so no extension is needed.
 
 -- ============================================================
 -- ENUMS

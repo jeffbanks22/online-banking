@@ -58,7 +58,7 @@ router.post('/auth/register', async (req, res) => {
     await client.query('COMMIT');
 
     const token = makeToken(userId);
-    const profile = await pool.query('SELECT * FROM profiles WHERE id = $1', [userId]);
+    const profile = await client.query('SELECT * FROM profiles WHERE id = $1', [userId]);
     res.json({ token, user: toPublicProfile(profile.rows[0]) });
   } catch (err) {
     await client.query('ROLLBACK');
@@ -113,7 +113,7 @@ router.post('/auth/bootstrap-admin', async (req, res) => {
     await client.query('COMMIT');
 
     const token = makeToken(userId);
-    const profile = await pool.query('SELECT * FROM profiles WHERE id = $1', [userId]);
+    const profile = await client.query('SELECT * FROM profiles WHERE id = $1', [userId]);
     res.json({ token, user: toPublicProfile(profile.rows[0]) });
   } catch (err) {
     await client.query('ROLLBACK');
