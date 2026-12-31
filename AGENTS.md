@@ -9,6 +9,7 @@
 
 ## Deployment (important)
 - Live site: https://wexfordfin.com — a Render web service that runs the Express API and serves the prebuilt SPA from `server/client`.
+- Repository move 2026-12-30: source now lives at `jeffbanks22/online-banking`; reconnect the Render service to this repo before the next deploy.
 - The Cloudflare Pages project (`wexfordfin.pages.dev`) also exists; its deployment wiring is unverified. The live domain resolves to the Render service.
 - `server/` is the API. `npm run build` compiles TypeScript to `server/dist`; `npm start` runs `node dist/index.js`.
 - After any frontend change, rebuild and sync the bundle the Express server serves:
