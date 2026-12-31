@@ -3,6 +3,7 @@
 ## Project
 - Vite + React + TypeScript banking front-end, Express + Postgres backend (`server/`), package manager: pnpm.
 - Brand: **Wexfordfin** (formerly Novacrest — rebrand completed in commit 9af29cc).
+- Repository: https://github.com/jeffbanks22/online-banking (moved from `olybless89-cyber/Wexfordfin` on 2026-12-30).
 - Build: `pnpm install --frozen-lockfile=false` then `pnpm exec vite build` (the `pnpm build`/`pnpm dev` scripts are intentionally disabled; use `pnpm lint` to check).
 - `pnpm install` may trigger a Corepack prompt — export `COREPACK_ENABLE_DOWNLOAD_PROMPT=0` and pipe `yes`.
 
